@@ -1,0 +1,61 @@
+{
+    "info": {
+        "_postman_id": "solana-dex-backend",
+        "name": "Solana DEX Backend",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Create Order (POST)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"inputMint\": \"SOL\",\n    \"outputMint\": \"USDC\",\n    \"amount\": 1.0,\n    \"side\": \"buy\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:3000/api/orders/execute",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000",
+                    "path": [
+                        "api",
+                        "orders",
+                        "execute"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "WebSocket Order Stream",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "ws://localhost:3000/api/orders/execute",
+                    "protocol": "ws",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000",
+                    "path": [
+                        "api",
+                        "orders",
+                        "execute"
+                    ]
+                },
+                "description": "Connect and send payload: {\"inputMint\": \"SOL\", \"outputMint\": \"USDC\", \"amount\": 1.0, \"side\": \"buy\"}"
+            },
+            "response": []
+        }
+    ]
+}
